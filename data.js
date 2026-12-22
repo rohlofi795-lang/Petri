@@ -138,3 +138,107 @@ Panchayati Raj was first launched in 1959 in|Nagaur|Jaipur|Wardha|Anand
 The Eleventh Schedule lists how many subjects?|29|18|22|12
 GST came through which Amendment?|101st|102nd|103rd|100th
 The voting age was cut to 18 by the|61st Amendment|42nd Amendment|44th Amendment|73rd Amendment`)
+T('Economy','Basics and national income',`
+Economy types: capitalist; socialist; mixed (India)
+Sectors: primary; secondary; tertiary
+Measures: GDP inside borders; GNP adds net factor income from abroad; NNP removes depreciation
+National income: NNP at factor cost`,`
+Who is called the father of economics?|Adam Smith|Keynes|Marshall|Marx~Adam Smith wrote The Wealth of Nations (1776).
+National income of India means|NNP at factor cost|GDP at market price|GNP at market price|NDP at market price~NNP at factor cost removes depreciation and net indirect taxes from GNP.
+Agriculture belongs to which sector?|Primary|Secondary|Tertiary|Quaternary~The primary sector uses natural resources directly.
+NNP equals GNP minus|Depreciation|Subsidies|Exports|Direct taxes~Depreciation is the wear and tear of capital.
+India follows which economic system?|Mixed|Capitalist|Socialist|Barter~Public and private sectors both operate.`)
+T('Economy','Money, banking and RBI',`
+RBI: set up 1935; nationalised 1949; issues notes
+Policy: repo; reverse repo; CRR; SLR; open market operations
+Banks: 14 nationalised in 1969; 6 more in 1980
+Regulators: SEBI (markets); IRDAI (insurance); NABARD (rural credit)`,`
+RBI was established in|1935|1949|1921|1955~It began on 1 April 1935 and was nationalised in 1949.
+The rate at which RBI lends short term to banks is|Repo rate|Reverse repo|CRR|SLR~Banks borrow against government securities at the repo rate.
+One rupee notes are issued by|Government of India|RBI|SBI|SEBI~They carry the Finance Secretary's signature.
+NABARD was founded in|1982|1975|1969|1990~It is the apex body for rural and farm credit.
+How many banks were nationalised in 1969?|14|6|20|8~Six more followed in 1980.`)
+T('Economy','Budget, tax and inflation',`
+Budget: Article 112; revenue and capital parts
+Deficits: revenue; fiscal; primary
+Taxes: direct (income, corporate); indirect (GST from 1 July 2017)
+Inflation: CPI guides RBI; target 4% with 2% band`,`
+Primary deficit is fiscal deficit minus|Interest payments|Subsidies|Grants|Revenue receipts~It shows borrowing needed apart from old interest.
+Which is a direct tax?|Income tax|GST|Customs duty|Excise duty~A direct tax is borne by the person on whom it is levied.
+GST came into force on|1 July 2017|1 April 2016|1 January 2018|8 November 2016~It was enabled by the 101st Amendment.
+The GST Council is chaired by the|Union Finance Minister|Prime Minister|RBI Governor|President~It is set up under Article 279A.
+RBI's inflation target is based on|CPI|WPI|GDP deflator|IIP~The target is 4 percent, plus or minus 2.`)
+T('Economy','Planning and world bodies',`
+Planning: Commission 1950; NITI Aayog 2015
+Plans: First 1951 (agriculture); Second (industry, Mahalanobis)
+Bodies: IMF and World Bank (Washington); WTO (Geneva); ADB (Manila)
+Reforms: liberalisation, privatisation, globalisation in 1991`,`
+The First Five Year Plan focused on|Agriculture|Heavy industry|Services|Exports~It ran from 1951 to 1956.
+The Second Plan is linked with|Mahalanobis|Gadgil|Dantwala|Raj Krishna~It stressed heavy industry.
+NITI Aayog was formed in|2015|2014|2017|2012~It replaced the Planning Commission on 1 January 2015.
+The headquarters of the WTO is in|Geneva|Washington|Paris|Vienna~The WTO began in 1995.
+India's major economic reforms began in|1991|1985|1999|1975~A balance of payments crisis triggered them.`)
+T('Biology','Cell and genetics',`
+Cell: Hooke named it 1665; prokaryotic or eukaryotic
+Organelles: mitochondria (ATP); ribosome (protein); lysosome (digestive)
+Division: mitosis gives 2 cells; meiosis gives 4
+Genetics: Mendel's laws; DNA double helix 1953`,`
+The powerhouse of the cell is the|Mitochondria|Ribosome|Golgi body|Lysosome~Mitochondria make ATP by respiration.
+Suicide bags of the cell are|Lysosomes|Vacuoles|Plastids|Ribosomes~Their enzymes can digest the cell itself.
+Human body cells have how many chromosomes?|46|23|44|48~That is 23 pairs.
+In DNA, adenine pairs with|Thymine|Guanine|Cytosine|Uracil~Uracil replaces thymine only in RNA.
+Who is the father of genetics?|Mendel|Darwin|Watson|Hooke~He experimented with pea plants.`)
+T('Biology','Human body systems',`
+Blood: RBC carry oxygen; WBC defend; platelets clot
+Heart: four chambers; aorta is largest artery
+Excretion: kidney; nephron is its unit
+Glands: liver largest; pituitary master gland`,`
+The universal donor blood group is|O negative|AB positive|A positive|B negative~O negative red cells lack A, B and Rh antigens.
+The functional unit of the kidney is the|Nephron|Neuron|Alveolus|Villus~Each kidney has about a million nephrons.
+Insulin is secreted by the|Pancreas|Liver|Thyroid|Adrenal~Beta cells of the pancreas make it.
+The largest gland in the body is the|Liver|Pancreas|Thyroid|Pituitary~The liver makes bile.
+The longest bone is the|Femur|Tibia|Humerus|Fibula~The femur is the thigh bone.`)
+T('Biology','Nutrition and diseases',`
+Fat soluble vitamins: A; D; E; K
+Deficiency: A night blindness; C scurvy; D rickets; B1 beriberi
+Germs: bacteria (TB, cholera); virus (measles, polio); protozoa (malaria)
+Vaccines: Jenner smallpox; Salk polio`,`
+Scurvy is caused by lack of vitamin|C|A|D|K~Vitamin C is found in citrus fruit.
+Which vitamin helps blood clot?|K|E|B2|C~Vitamin K is needed to make prothrombin.
+Malaria is caused by|Plasmodium|A virus|A bacterium|A fungus~The female Anopheles mosquito spreads it.
+Sleeping sickness is spread by the|Tsetse fly|Culex mosquito|Sandfly|Housefly~The parasite is Trypanosoma.
+BCG vaccine protects against|Tuberculosis|Polio|Measles|Tetanus~BCG is given at birth in India.`)
+T('Biology','Plants and environment',`
+Process: photosynthesis in chloroplasts
+Transport: xylem (water); phloem (food)
+Hormones: auxin; gibberellin; ethylene ripens fruit
+Ecology: producers; consumers; decomposers`,`
+Water is carried in plants by|Xylem|Phloem|Stomata|Cambium~Phloem carries food.
+The gas released in photosynthesis is|Oxygen|Carbon dioxide|Nitrogen|Hydrogen~The oxygen comes from splitting water.
+Which hormone ripens fruit?|Ethylene|Auxin|Cytokinin|Abscisic acid~Ethylene is a gas.
+Amphibians of the plant kingdom are|Bryophytes|Pteridophytes|Algae|Gymnosperms~They need water to reproduce.
+The first trophic level consists of|Producers|Herbivores|Carnivores|Decomposers~Green plants make their own food.`)
+T('Static GK','Dances, music and festivals',`
+Classical: Bharatanatyam (Tamil Nadu); Kathakali (Kerala); Sattriya (Assam)
+Festivals: Onam (Kerala); Bihu (Assam); Hornbill (Nagaland)
+Instruments: sitar (Ravi Shankar); tabla (Zakir Hussain)
+Fairs: Kumbh; Pushkar; Sonepur`,`
+Kuchipudi belongs to|Andhra Pradesh|Kerala|Odisha|Manipur~It is named after a village in Krishna district.
+The Hornbill Festival is held in|Nagaland|Mizoram|Assam|Sikkim~It is held in early December.
+Bismillah Khan played the|Shehnai|Sarod|Flute|Santoor~He received the Bharat Ratna in 2001.`)
+T('Static GK','Awards and books',`
+Civilian: Bharat Ratna since 1954; Padma awards
+Gallantry: Param Vir Chakra (war); Ashoka Chakra (peace)
+Literature: Jnanpith; Booker
+Books: Wings of Fire (Kalam)`,`
+The highest wartime gallantry award is|Param Vir Chakra|Ashoka Chakra|Maha Vir Chakra|Kirti Chakra~Ashoka Chakra is the highest in peacetime.
+The first Jnanpith Award went to|G. Sankara Kurup|Tagore|Ashapurna Devi|Premchand~It was given in 1965.
+India's first Nobel laureate is|Rabindranath Tagore|C. V. Raman|Mother Teresa|Amartya Sen~He won for literature in 1913.`)
+T('Static GK','Days, heritage and firsts',`
+Days: 5 June environment; 21 June yoga; 26 November Constitution
+Heritage: Ajanta; Konark; Hampi; Kaziranga
+Firsts: Sukumar Sen (Election Commissioner); Kalpana Chawla (space)
+Headquarters: UNESCO Paris; WHO Geneva`,`
+World Environment Day is on|5 June|22 April|21 March|16 September~22 April is Earth Day.
+The Konark Sun Temple is in|Odisha|Gujarat|Bihar|Tamil Nadu~Narasimhadeva I built it.
+The first Indian in space was|Rakesh Sharma|Kalpana Chawla|Sunita Williams|Ravish Malhotra~He flew in 1984.`)
