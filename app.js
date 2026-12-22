@@ -25,7 +25,8 @@ function home(){const n=new Date,y=n.getFullYear(),m=n.getMonth(),left=S.exam?Ma
 let c='SMTWTFS'.split('').map(x=>`<b>${x}</b>`).join('')+'<i></i>'.repeat(new Date(y,m,1).getDay());
 for(let i=1;i<=new Date(y,m+1,0).getDate();i++){const k=day(new Date(y,m,i));c+=`<span class="${S.days[k]?'on':''} ${k===day()?'today':''}">${i}</span>`}
 app.innerHTML=`<section class="hero"><h1>Next stop: your railway job</h1><p>Learn six subjects, practise on a real exam screen and see what to fix.</p><a class="btn gold" href="#learn">Start learning</a><a class="btn gold" href="#tests-f">Take a full mock</a><div class="big">${streak()} day streak</div></section>
-<div class="grid">${SUB.map((s,i)=>`<a class="tile c${i}" href="#learn-${i}"><h2>${s}</h2>${TOPICS.filter(t=>t.s===s).length} topics, ${pool(s).length} questions</a>`).join('')}</div><h2>Practise</h2>
+<div class="grid">${SUB.map((s,i)=>`<a class="tile c${i}" href="#learn-${i}"><h2>${s}</h2>${TOPICS.filter(t=>t.s===s).length} topics, ${pool(s).length} questions</a>`).join('')}</div><h2>RRB JE PYQ</h2><div class="box"><p>Upload previous-year RRB JE CBT-2 question-paper PDFs and turn them into practice exams.</p><a class="btn gold" href="#rrbje">Open RRB JE PYQ</a></div>
+<h2>Practise</h2>
 <div class="grid">${[['q','Short quizzes by topic'],['t','Longer tests by topic'],['x','A little of every subject'],['f','All subjects, in sections'],['m','The longest challenge']].map(([k,d])=>`<a class="tile" href="#tests-${k}"><h3>${K[k][0]}</h3>${d}</a>`).join('')}</div>
 <div class="grid"><div class="box"><h3>Exam countdown</h3><div class="big">${left===null?'Set date':left<0?'Date passed':left+' days'}</div><input type="date" id="ex" value="${S.exam}" aria-label="Exam date"></div><div class="box"><h3>${n.toLocaleString('en',{month:'long'})} study calendar</h3><div class="cal">${c}</div></div><div class="box"><h3>Learning graph</h3>${graph()}</div></div>`;
 $('#ex').onchange=e=>{S.exam=e.target.value;save();home()};popup()}
@@ -61,5 +62,103 @@ app.innerHTML=`<h1>${r.name}: report</h1><div class="box"><div class="big">${r.s
 ${r.Q.map((q,k)=>{const st=!q.a?'Skipped':q.a===q.c?'Correct':'Wrong';return `<details class="box" data-s="${st}"><summary><b class="${st==='Correct'?'ok':'no'}">${st}</b> ${k+1}. ${q.q}</summary><p>Your answer: ${q.a||'None'} (${q.sec} sec)</p><p class="ok">Correct answer: ${q.c}</p><p><b>Explanation:</b> ${why(q)}</p><a class="btn alt" target="_blank" rel="noopener" href="${yt(q.q+' explanation')}">Video solution</a><a class="btn alt" href="#topic-${q.ti}">Revise topic</a></details>`}).join('')}`}
 function show(f){document.querySelectorAll('details').forEach(d=>d.hidden=f!=='All'&&d.dataset.s!==f)}
 function progress(){app.innerHTML=`<h1>My progress</h1><div class="box">${graph()}</div><div class="box"><h2>Accuracy by subject</h2>${bars(bySubject(S.tries.flatMap(t=>t.Q)))}</div><h2>History</h2>${[...S.tries].reverse().map(a=>`<div class="box"><a href="#result-${a.at}">${a.name}</a>: ${a.score}/${a.max}, ${status(a.id)}</div>`).join('')}`}
-function route(){clearInterval(tick);run=null;const [p,x]=location.hash.slice(1).split('-');({learn,tests,progress,topic,result}[p]||home)(x);scrollTo(0,0)}
+
+// RRB JE PYQ: locally uploaded PDF papers are parsed in the browser.
+let jeExams=[], jeRun=null, jeTick=null;
+function jeHome(){
+ app.innerHTML=`<h1>RRB JE PYQ</h1>
+ <div class="box"><h2>Upload previous-year question paper</h2>
+ <p>Select a text-based PDF. The exam title will be taken from its filename. Your PDF is processed in this browser and is not uploaded to a server.</p>
+ <input id="jePdf" type="file" accept="application/pdf,.pdf">
+ <p class="mut">Best results: selectable-text PDFs containing numbered questions and four options (A–D). Scanned/image-only PDFs need OCR and may not be readable.</p>
+ <button id="jeImport">Import PDF and create test</button><p id="jeMsg" role="status"></p></div>
+ <h2>Your RRB JE papers</h2><div id="jeList" class="grid">${jeExams.length?jeExams.map((e,i)=>`<div class="box"><h3>${escJE(e.title)}</h3><p>${e.questions.length} questions detected</p><button onclick="jeStart(${i})">Start CBT-2 test</button><button class="alt" onclick="jeDelete(${i})">Delete</button></div>`).join(''):'<p class="mut">No papers imported yet. Upload a PDF above.</p>'}</div>
+ <a class="btn alt" href="#home">Back to home</a>`;
+ $('#jeImport').onclick=jeImport;
+}
+function escJE(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function jeParse(text){
+ // Normalize common PDF line breaks while preserving question/option markers.
+ let t=text.replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/\r/g,'\n');
+ // Join soft line wraps; retain lines that appear to start a question or option.
+ let lines=t.split('\n').map(x=>x.trim()).filter(Boolean);
+ let blocks=[], cur='';
+ const qStart=/^(?:Q(?:uestion)?\.?\s*)?\d{1,3}\s*[.)\-:]\s+/i;
+ for(const line of lines){
+   if(qStart.test(line)){if(cur)blocks.push(cur);cur=line;}
+   else if(cur)cur+=' '+line;
+ }
+ if(cur)blocks.push(cur);
+ const out=[];
+ for(let b of blocks){
+   b=b.replace(/^(?:Q(?:uestion)?\.?\s*)?\d{1,3}\s*[.)\-:]\s*/i,'');
+   const matches=[...b.matchAll(/(?:^|\s)(?:\(([A-D])\)|([A-D])[.)])\s*/g)];
+   if(matches.length<4)continue;
+   const stem=b.slice(0,matches[0].index).trim();
+   const opts=[];
+   for(let j=0;j<matches.length;j++){
+     const start=matches[j].index+matches[j][0].length;
+     const end=j+1<matches.length?matches[j+1].index:b.length;
+     const val=b.slice(start,end).trim();
+     if(val)opts.push(val);
+   }
+   if(stem.length>8&&opts.length>=4)out.push({q:stem,o:opts.slice(0,4)});
+ }
+ // Deduplicate repeated page-header extraction.
+ const seen=new Set();
+ return out.filter(q=>{const k=q.q.toLowerCase().replace(/\W/g,'');if(seen.has(k))return false;seen.add(k);return true});
+}
+async function jeImport(){
+ const file=$('#jePdf').files[0],msg=$('#jeMsg');
+ if(!file){msg.textContent='Please choose a PDF first.';return;}
+ if(!window.pdfjsLib){msg.textContent='PDF reader is still loading. Please try again in a moment.';return;}
+ msg.textContent='Reading PDF and detecting questions…';
+ try{
+  const data=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  let all='';
+  for(let p=1;p<=pdf.numPages;p++){
+   const page=await pdf.getPage(p),tc=await page.getTextContent();
+   const items=tc.items;
+   // Group text items by visual line, left-to-right, for more reliable extraction.
+   const groups={};
+   for(const it of items){const y=Math.round(it.transform[5]/3)*3;(groups[y]||(groups[y]=[])).push(it);}
+   const ys=Object.keys(groups).map(Number).sort((a,b)=>b-a);
+   all+=ys.map(y=>groups[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(' ')).join('\n')+'\n';
+  }
+  const questions=jeParse(all);
+  if(!questions.length){msg.textContent='No MCQ questions could be detected. This may be a scanned PDF or use a different question/option layout. Try a selectable-text PDF.';return;}
+  const title=file.name.replace(/\.pdf$/i,'').replace(/[_-]+/g,' ').trim();
+  jeExams.push({title,questions,source:file.name});
+  try{localStorage.setItem('patri_rrbje',JSON.stringify(jeExams));}catch(e){msg.textContent='Questions detected, but this paper is too large to save in browser storage. Keep this tab open and try a smaller PDF.';jeExams.pop();return;}
+  msg.textContent=`Successfully imported ${questions.length} questions.`;
+  jeHome();
+ }catch(err){msg.textContent='Could not read this PDF. Please try another PDF file.';}
+}
+function jeDelete(i){jeExams.splice(i,1);localStorage.setItem('patri_rrbje',JSON.stringify(jeExams));jeHome()}
+function jeStart(i){
+ const e=jeExams[i];if(!e)return;
+ clearInterval(jeTick);
+ jeRun={title:e.title,Q:e.questions.map(x=>({q:x.q,o:x.o,a:null,review:false,seen:false})),i:0,left:e.questions.length*60};
+ jeDraw();let last=Date.now();
+ jeTick=setInterval(()=>{const now=Date.now(),d=Math.floor((now-last)/1000);if(d){last+=d*1000;jeRun.left=Math.max(0,jeRun.left-d);const c=$('#jeClock');if(c)c.textContent=fmt(jeRun.left);if(!jeRun.left)jeFinish()}},500);
+}
+function jeDraw(){
+ const r=jeRun,q=r.Q[r.i];q.seen=true;
+ app.innerHTML=`<h2>${escJE(r.title)} — CBT-2 Practice</h2><div class="cbt"><div class="box"><b>Question ${r.i+1} of ${r.Q.length}</b><p>${escJE(q.q)}</p>${q.o.map((o,k)=>`<label class="opt"><input type="radio" name="jeopt" ${q.a===k?'checked':''} onchange="jePick(${k})"> ${String.fromCharCode(65+k)}. ${escJE(o)}</label>`).join('')}
+ <button class="alt" onclick="jeGo(${r.i-1})">Previous</button><button class="alt" onclick="jePick(-1)">Clear response</button><button class="alt" onclick="jeMark()">${q.review?'Unmark review':'Mark for review'}</button><button onclick="jeGo(${r.i+1})">Save and next</button></div>
+ <aside class="box"><b>Time left</b><div class="big" id="jeClock">${fmt(r.left)}</div><p class="mut">Question palette</p><div class="pal">${r.Q.map((x,j)=>`<button class="${x.review?'rev':x.a!==null?'ans':x.seen?'seen':''} ${j===r.i?'cur':''}" onclick="jeGo(${j})">${j+1}</button>`).join('')}</div><p class="mut">Green: answered · Red: visited · Violet: review</p><button onclick="jeFinish()">Submit test</button></aside></div>`;
+}
+function jePick(k){jeRun.Q[jeRun.i].a=k<0?null:k;jeDraw()}
+function jeGo(i){if(i<0||i>=jeRun.Q.length)return;jeRun.i=i;jeDraw()}
+function jeMark(){jeRun.Q[jeRun.i].review=!jeRun.Q[jeRun.i].review;jeDraw()}
+function jeFinish(){
+ if(!jeRun)return;clearInterval(jeTick);
+ const r=jeRun,answered=r.Q.filter(q=>q.a!==null).length,review=r.Q.filter(q=>q.review).length;
+ app.innerHTML=`<h1>${escJE(r.title)} — Test submitted</h1><div class="box"><div class="big">${answered} / ${r.Q.length}</div><p>Questions attempted: ${answered}</p><p>Unanswered: ${r.Q.length-answered}</p><p>Marked for review: ${review}</p><p class="mut">This PDF did not provide a verified answer key, so marks and accuracy cannot be calculated reliably. Your responses are shown below for review.</p><button onclick="jeStart(${jeExams.findIndex(e=>e.title===r.title)})">Reattempt</button><a class="btn alt" href="#rrbje">Back to RRB JE PYQ</a></div><h2>Response review</h2>${r.Q.map((q,i)=>`<details class="box"><summary>Q${i+1}. ${escJE(q.q)}</summary><p>Your response: ${q.a===null?'Not answered':String.fromCharCode(65+q.a)+'. '+escJE(q.o[q.a])}</p></details>`).join('')}`;
+ jeRun=null;
+}
+try{jeExams=JSON.parse(localStorage.getItem('patri_rrbje')||'[]')}catch(e){jeExams=[]}
+
+function route(){clearInterval(tick);run=null;const [p,x]=location.hash.slice(1).split('-');if(p==='rrbje')jeHome();else ({learn,tests,progress,topic,result}[p]||home)(x);scrollTo(0,0)}
 addEventListener('hashchange',route);route();
